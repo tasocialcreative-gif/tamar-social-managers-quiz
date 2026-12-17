@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>בחני את עצמך: האם את מתאימה להיות מנהלת סושיאל רווחית? | תמר זומר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf7f4;
+    --surface:#ffffff;
+    --surface-hover:#fffaf7;
+    --surface-text:#2b1416;
+    --surface-muted:#a3908d;
+    --border:rgba(43,20,22,.1);
+    --border-hover:#c9a15f;
+    --heading:#241f1d;
+    --text:#6b625d;
+    --muted:#a89f98;
+    --beige:#eed6c7;
+    --burgundy-1:#c62839;
+    --burgundy-2:#6e0000;
+    --gold:#c9a15f;
+    --gold-2:#f7b32d;
+    --white:#fff;
+    --shadow-sm:0 2px 16px rgba(38,34,32,.06);
+    --shadow-md:0 14px 42px rgba(38,34,32,.1);
+    --glow-burgundy:0 10px 34px rgba(198,40,57,.38);
+    --glow-gold:0 8px 26px rgba(201,161,95,.4);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Noto Sans Hebrew', sans-serif;
+    font-weight:400;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(ellipse 1000px 600px at 50% -6%, rgba(198,40,57,.42), transparent 58%),
+      radial-gradient(ellipse 900px 420px at 50% 4%, rgba(238,214,199,.55), transparent 60%),
+      radial-gradient(ellipse 600px 420px at 88% 96%, rgba(201,161,95,.16), transparent 60%);
+    background-attachment:fixed;
+    color:var(--text);
+    direction:rtl;
+    text-align:right;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .screen{
+    display:none;
+    min-height:100vh;
+    align-items:center;
+    justify-content:center;
+    padding:3rem 1.5rem;
+  }
+  .screen.active{ display:flex; }
+  .site-logo{
+    width:120px;
+    margin:1.5rem auto 0;
+    background:rgba(255,255,255,.75);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border-radius:9999rem;
+    padding:.6rem 1rem;
+    box-shadow:var(--shadow-sm);
+  }
+  .site-logo img{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+  .card{
+    width:100%;
+    max-width:680px;
+    text-align:center;
+  }
+  .eyebrow{
+    display:inline-block;
+    background-image:linear-gradient(90deg, var(--burgundy-1), var(--burgundy-2));
+    color:var(--white);
+    font-weight:700;
+    font-size:.85rem;
+    letter-spacing:.03em;
+    padding:.4rem 1.25rem;
+    border-radius:9999rem;
+    margin-bottom:1.5rem;
+  }
+  h1{
+    font-size:2.6rem;
+    font-weight:800;
+    line-height:1.3;
+    margin:0 0 1.25rem;
+    color:var(--heading);
+  }
+  #screen-hero h1{ color:var(--burgundy-2); }
+  .subhead{
+    font-size:1.15rem;
+    font-weight:400;
+    color:var(--text);
+    margin:0 0 1.75rem;
+    line-height:1.7;
+  }
+  .incentive-line{
+    text-decoration:underline;
+    text-decoration-color:var(--gold);
+    text-decoration-thickness:2px;
+    text-underline-offset:4px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:.6rem;
+    background-image:linear-gradient(90deg, var(--burgundy-1), var(--burgundy-2));
+    background-size:150% 100%;
+    background-position:0% 0%;
+    color:var(--white);
+    font-weight:700;
+    font-size:1.05rem;
+    padding:1.05rem 2.75rem;
+    border:none;
+    border-radius:9999rem;
+    cursor:pointer;
+    text-decoration:none;
+    box-shadow:var(--glow-burgundy);
+    transition:all .3s ease;
+  }
+  .btn:hover{ background-position:100% 0%; box-shadow:0 14px 40px rgba(198,40,57,.5); transform:translate(0,-2px); }
+  .btn:disabled{ opacity:.5; cursor:not-allowed; transform:none; box-shadow:none; }
+  .btn.btn-ghost{
+    background-image:none;
+    background-color:transparent;
+    color:var(--burgundy-2);
+    border:1.5px solid var(--burgundy-2);
+    box-shadow:none;
+  }
+  .btn.btn-ghost:hover{
+    background-color:rgba(110,0,0,.06);
+    box-shadow:none;
+    transform:none;
+  }
+  .trust-line{
+    margin-top:1.25rem;
+    font-size:.85rem;
+    letter-spacing:.02em;
+    color:var(--muted);
+  }
+
+  /* Progress bar */
+  .progress-wrap{
+    position:fixed;
+    top:0; right:0; left:0;
+    background:rgba(43,20,22,.08);
+    height:5px;
+    z-index:10;
+  }
+  .progress-bar{
+    height:100%;
+    background-image:linear-gradient(90deg, var(--gold-2), var(--burgundy-1));
+    width:0%;
+    transition:width .35s ease;
+    box-shadow:0 0 10px rgba(201,161,95,.6);
+  }
+  .step-count{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:.78rem;
+    font-weight:600;
+    letter-spacing:.05em;
+    color:var(--muted);
+    z-index:10;
+  }
+
+  /* Quiz question layout */
+  .q-title{
+    font-size:1.65rem;
+    font-weight:800;
+    line-height:1.4;
+    margin:0 0 2.25rem;
+    color:var(--heading);
+  }
+
+  /* Square choice cards (used on hero and every quiz question) */
+  .choice-options{
+    display:flex;
+    gap:1.25rem;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:1.5rem;
+  }
+  .choice-card{
+    width:170px;
+    min-height:170px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:.9rem;
+    background:linear-gradient(160deg, var(--surface), #fbf1e9);
+    border:1px solid var(--border);
+    border-radius:1.25rem;
+    cursor:pointer;
+    text-align:center;
+    padding:1.25rem;
+    box-shadow:var(--shadow-sm);
+    transition:all .25s ease;
+  }
+  .choice-emoji{ font-size:2.5rem; }
+  .choice-label{ font-weight:700; font-size:1rem; color:var(--surface-text); line-height:1.4; }
+  .choice-card:hover{
+    background:linear-gradient(160deg, var(--surface-hover), #f7e5d8);
+    border-color:var(--gold);
+    box-shadow:var(--glow-gold);
+    transform:translate(0,-4px);
+  }
+
+  /* Analyzing screen */
+  .spinner-wrap{
+    width:100%;
+    max-width:320px;
+    height:5px;
+    background:rgba(43,20,22,.08);
+    border-radius:9999rem;
+    overflow:hidden;
+    margin:2.25rem auto 1.25rem;
+  }
+  .spinner-bar{
+    height:100%;
+    width:0%;
+    background-image:linear-gradient(90deg, var(--gold-2), var(--burgundy-1));
+    border-radius:9999rem;
+    box-shadow:0 0 10px rgba(201,161,95,.6);
+    animation:fill 2.2s ease forwards;
+  }
+  @keyframes fill{ to{ width:100%; } }
+
+  /* Form */
+  .form-fields{
+    display:grid;
+    gap:1rem;
+    margin:2.25rem 0 1.75rem;
+    text-align:right;
+  }
+  .form-fields input[type="text"],
+  .form-fields input[type="tel"],
+  .form-fields input[type="email"]{
+    width:100%;
+    padding:1rem 1.25rem;
+    font-size:1rem;
+    font-family:inherit;
+    font-weight:400;
+    border:1px solid var(--border);
+    border-radius:.75rem;
+    background:var(--surface);
+    color:var(--surface-text);
+  }
+  .form-fields input::placeholder{ color:var(--surface-muted); }
+  .open-textarea{
+    width:100%;
+    padding:1.1rem 1.25rem;
+    font-size:1.05rem;
+    font-family:inherit;
+    font-weight:400;
+    border:1px solid var(--border);
+    border-radius:1rem;
+    background:var(--surface);
+    color:var(--surface-text);
+    resize:vertical;
+  }
+  .open-textarea::placeholder{ color:var(--surface-muted); }
+  .open-textarea:focus{
+    outline:none;
+    border-color:var(--gold);
+    box-shadow:var(--glow-gold);
+  }
+  .form-fields input:focus{
+    outline:none;
+    border-color:var(--gold);
+    box-shadow:var(--glow-gold);
+  }
+  .checkbox-row{
+    display:flex;
+    align-items:flex-start;
+    gap:.6rem;
+    font-size:.85rem;
+    color:var(--muted);
+    text-align:right;
+  }
+  .checkbox-row input{ margin-top:.25rem; }
+  .error-msg{
+    color:var(--burgundy-1);
+    font-size:.85rem;
+    font-weight:700;
+    display:none;
+    margin-bottom:1rem;
+  }
+
+  .result-icon{ font-size:2.75rem; margin-bottom:1.25rem; }
+
+  .guide-box{
+    margin:2rem 0 1.75rem;
+    padding:1.5rem 1rem 1rem;
+    background:linear-gradient(160deg, var(--surface), #fbf1e9);
+    border:1px solid var(--border);
+    border-radius:1.25rem;
+    box-shadow:var(--shadow-sm);
+  }
+  .guide-headline{
+    font-size:1.2rem;
+    font-weight:800;
+    line-height:1.5;
+    color:var(--white);
+    background-image:linear-gradient(90deg, var(--burgundy-1), var(--burgundy-2));
+    padding:1.1rem 1.4rem;
+    border-radius:1.1rem;
+    margin:0 0 1.25rem;
+    box-shadow:var(--glow-burgundy);
+  }
+  .guide-video-wrap{
+    position:relative;
+    width:100%;
+    border-radius:1.25rem;
+    overflow:hidden;
+    margin:0 auto 1.25rem;
+    box-shadow:var(--shadow-md);
+    cursor:pointer;
+  }
+  .guide-image{
+    width:100%;
+    display:block;
+  }
+  .guide-play-btn{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:76px;
+    height:76px;
+    border-radius:50%;
+    background:rgba(255,255,255,.92);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 8px 26px rgba(0,0,0,.35);
+    transition:transform .2s ease;
+  }
+  .guide-video-wrap:hover .guide-play-btn{ transform:translate(-50%,-50%) scale(1.08); }
+  .guide-play-btn::before{
+    content:"";
+    border-style:solid;
+    border-width:14px 0 14px 22px;
+    border-color:transparent transparent transparent var(--burgundy-2);
+    margin-right:-4px;
+  }
+
+  .guide-video-embed{
+    position:relative;
+    width:100%;
+    padding-top:56.25%;
+    border-radius:1.25rem;
+    overflow:hidden;
+    margin:0 auto 1.25rem;
+    box-shadow:var(--shadow-md);
+  }
+  .guide-video-embed iframe{
+    position:absolute;
+    top:0; right:0; left:0; bottom:0;
+    width:100%;
+    height:100%;
+    border:0;
+  }
+
+  @media (max-width:480px){
+    h1{ font-size:1.85rem; }
+    .q-title{ font-size:1.35rem; }
+    .choice-card{ width:135px; min-height:135px; }
+    .choice-emoji{ font-size:2.1rem; }
+    .site-logo{ width:96px; }
+    .step-count{ top:16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="site-logo">
+  <img src="logo.png" alt="Tamar.so Social Media Academy">
+</div>
+<div class="progress-wrap" id="progressWrap" style="display:none;">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+<div class="step-count" id="stepCount" style="display:none;"></div>
+
+<!-- Screen 0: Hero -->
+<section class="screen active" id="screen-hero">
+  <div class="card">
+    <span class="eyebrow">לנשים שרוצות לשנות קריירה ולהיכנס לעולם הסושיאל</span>
+    <h1>בחני את עצמך: האם את מתאימה להיות מנהלת סושיאל רווחית?</h1>
+    <p class="subhead incentive-line">בסוף השאלון תקבלי גישה להדרכה שתגלה לך מה הטעויות הכי גדולות שמנהלות סושיאל עושות בהתחלה ואיך להתחיל לנהל סושיאל בצורה רווחית צעד אחר צעד.</p>
+    <p style="font-weight:800; font-size:1.4rem; color:var(--burgundy-2); margin-bottom:1.25rem;">מי את? תלחצי כאן 👇</p>
+    <div class="choice-options">
+      <div class="choice-card" onclick="startQuiz('beginner')">
+        <span class="choice-emoji">👩‍💻</span>
+        <span class="choice-label">מתחילה מאפס</span>
+      </div>
+      <div class="choice-card" onclick="startQuiz('basic')">
+        <span class="choice-emoji">👩‍💻</span>
+        <span class="choice-label">מכירה כבר את העולם הזה</span>
+      </div>
+    </div>
+    <button class="btn btn-ghost" onclick="startQuiz(heroLevel)"><span>יאללה מתחילות!</span><span>➜</span></button>
+    <div class="trust-line">100% חינם · ללא התחייבות · לוקח 2 דקות</div>
+  </div>
+</section>
+
+<!-- Quiz questions container -->
+<section class="screen" id="screen-quiz">
+  <div class="card">
+    <h2 class="q-title" id="qTitle"></h2>
+    <p class="subhead incentive-line">בסוף השאלון תקבלי גישה להדרכה שתגלה לך מה הטעויות הכי גדולות שמנהלות סושיאל עושות בהתחלה ואיך להתחיל לנהל סושיאל בצורה רווחית צעד אחר צעד.</p>
+    <div class="choice-options" id="qOptions"></div>
+  </div>
+</section>
+
+<!-- Open text question (last step) -->
+<section class="screen" id="screen-open">
+  <div class="card">
+    <h2 class="q-title">למה חשוב לך לעשות את השינוי דווקא עכשיו?</h2>
+    <p class="subhead incentive-line">בסוף השאלון תקבלי גישה להדרכה שתגלה לך מה הטעויות הכי גדולות שמנהלות סושיאל עושות בהתחלה ואיך להתחיל לנהל סושיאל בצורה רווחית צעד אחר צעד.</p>
+    <textarea id="openAnswerInput" class="open-textarea" rows="5" placeholder="כתבי כאן בחופשיות..."></textarea>
+    <button class="btn" style="width:100%; margin-top:1.5rem;" onclick="submitOpenAnswer()">המשך ➜</button>
+  </div>
+</section>
+
+<!-- Analyzing screen -->
+<section class="screen" id="screen-analyzing">
+  <div class="card">
+    <div class="result-icon">🔍</div>
+    <h2 class="q-title">מנתחים את התשובות שלך...</h2>
+    <div class="spinner-wrap"><div class="spinner-bar"></div></div>
+    <p class="subhead">רק רגע, כמעט סיימנו</p>
+  </div>
+</section>
+
+<!-- Result + opt-in form -->
+<section class="screen" id="screen-form">
+  <div class="card">
+    <div class="result-icon" id="resultIcon">🎁</div>
+    <span class="eyebrow">הטיפוס שלך הוא</span>
+    <h1 style="font-size:2rem;" id="resultTitle"></h1>
+    <p class="subhead" id="resultDesc"></p>
+
+    <div class="guide-box">
+      <p class="guide-headline">רוצה לגלות איך להימנע מהטעויות הכי גדולות שמנהלות סושיאל עושות בהתחלה?</p>
+      <div class="guide-video-wrap">
+        <img src="guide-preview.jpg" alt="ההדרכה: איך להימנע מהטעויות הכי גדולות שמנהלות סושיאל עושות בהתחלה" class="guide-image">
+        <span class="guide-play-btn"></span>
+      </div>
+    </div>
+
+    <form id="leadForm" novalidate>
+      <p class="guide-headline">לאן לשלוח לך את ההדרכה?</p>
+      <div class="form-fields">
+        <input type="text" id="fullName" placeholder="שם מלא" required>
+        <input type="tel" id="phone" placeholder="טלפון נייד" required>
+        <input type="email" id="email" placeholder="אימייל" required>
+      </div>
+
+      <div class="error-msg" id="errorMsg">נא למלא את כל השדות ולסמן את שני האישורים</div>
+
+      <div style="display:grid; gap:.6rem; margin-bottom:1.5rem;">
+        <label class="checkbox-row">
+          <input type="checkbox" id="consentContent" required>
+          <span>אני מאשרת קבלת תוכן, טיפים ועדכונים במייל ובוואטסאפ, וכן שיצרו איתי קשר טלפוני לתיאום שיחת הייעוץ</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="consentTerms" required>
+          <span>קראתי ואני מסכימה <a href="#" style="color:var(--burgundy-2);">לתנאי השימוש ומדיניות הפרטיות</a></span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn" style="width:100%;">קבלי גישה להדרכה בחינם ➜</button>
+      <div class="trust-line">100% חינם · הגישה נשלחת מיידית למייל</div>
+    </form>
+  </div>
+</section>
+
+<!-- Thank you -->
+<section class="screen" id="screen-thanks">
+  <div class="card">
+    <div class="result-icon">🎉</div>
+    <span class="eyebrow">מעולה!</span>
+    <h1 style="font-size:2rem;">ההדרכה שלך מוכנה</h1>
+    <p class="subhead">"איך להימנע מהטעויות הכי גדולות שמנהלות סושיאל עושות בהתחלה" - תוכלי לצפות בה ישר כאן:</p>
+
+    <div class="guide-video-embed">
+      <iframe src="https://www.youtube.com/embed/Mof7n87YqR0" title="ההדרכה: איך להימנע מהטעויות הכי גדולות שמנהלות סושיאל עושות בהתחלה" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+
+    <div class="guide-box" id="callBox">
+      <p class="guide-headline">מתנה נוספת: שיחת ייעוץ ללא עלות (בשווי 700 ש"ח) 🎁</p>
+      <p style="font-weight:700; font-size:.9rem; color:var(--burgundy-2); margin:0 0 1.25rem;">⚠️ שימי לב: חובה לצפות בהדרכה כדי לקבל שיחת ייעוץ במתנה!</p>
+      <p class="subhead" style="margin-bottom:1.25rem;">השאירי פרטים ונתאם לך זמן שנוח לך - שיחה של כ-15 דקות, ללא התחייבות</p>
+
+      <form id="callForm" novalidate>
+        <div class="form-fields">
+          <input type="text" id="callName" placeholder="שם מלא" required>
+          <input type="tel" id="callPhone" placeholder="טלפון נייד" required>
+        </div>
+        <div class="error-msg" id="callErrorMsg">נא למלא שם וטלפון</div>
+        <button type="submit" class="btn" style="width:100%;">קבעי שיחת ייעוץ חינמית ➜</button>
+      </form>
+
+      <p id="callConfirmed" class="subhead" style="display:none; margin:0; font-weight:700;">מעולה! ניצור איתך קשר בקרוב לתיאום מועד לשיחה 📞</p>
+    </div>
+  </div>
+</section>
+
+<script>
+const questions = [
+  {
+    title: "מה מביא אותך לבדוק את זה עכשיו?",
+    options: [
+      {emoji:"✨", text:"אני כבר יוצרת תוכן ורוצה להפוך את זה למקצוע", type:"A"},
+      {emoji:"😩", text:"נמאס לי מהעבודה הנוכחית ואני מחפשת שינוי", type:"C"}
+    ]
+  },
+  {
+    title: "מה הכי מתאר אותך?",
+    options: [
+      {emoji:"📸", text:"הצלמת של החבורה", type:"A"},
+      {emoji:"📋", text:"מאורגנת ויודעת לתכנן", type:"B"},
+      {emoji:"📱", text:"חייה ונושמת את הרשתות", type:"A"}
+    ]
+  },
+  {
+    title: "כשאת מדמיינת את עצמך כמנהלת סושיאל, מה הכי מציף אותך?",
+    options: [
+      {emoji:"😟", text:"חוסר ביטחון, אני צריכה את הכלים והידע כדי להרגיש ביטחון", type:"C"},
+      {emoji:"🧩", text:"בלבול - לא יודעת מאיפה להתחיל", type:"B"}
+    ]
+  },
+  {
+    title: "כמה זמן פנוי יש לך להקדיש לזה בשבוע?",
+    options: [
+      {emoji:"⏰", text:"מעט, אני משלבת את זה עם עוד דברים", type:"A"},
+      {emoji:"🕗", text:"הרבה, אני רוצה שזה יהיה המשרה שלי", type:"B"}
+    ]
+  },
+  {
+    title: "מה הכי מפחיד אותך בלהיות עצמאית בתחום?",
+    options: [
+      {emoji:"🔍", text:"למצוא לקוחות משלמים", type:"A"},
+      {emoji:"🗓️", text:"לא להתמיד ולוותר באמצע", type:"C"},
+      {emoji:"🫂", text:"להרגיש לבד", type:"B"}
+    ]
+  },
+  {
+    title: "מה הכי חשוב לך שהקריירה החדשה תיתן לך?",
+    options: [
+      {emoji:"💰", text:"כסף", type:"C"},
+      {emoji:"🕊️", text:"גמישות, חופש וזמן", type:"B"}
+    ]
+  },
+  {
+    title: "כמה את מוכנה להשקיע כדי להגיע לזה?",
+    options: [
+      {emoji:"🧭", text:"רוצה קודם להבין אם זה בכלל מתאים לי", type:"A"},
+      {emoji:"🤝", text:"מחפשת ליווי צמוד שילווה אותי צעד-צעד", type:"B"}
+    ]
+  }
+];
+
+const RESULT_TYPES = {
+  A: {
+    icon: "🎨",
+    title: "היצירתית הטבעית",
+    desc: "יש לך חוש טבעי לתוכן, לשפה ולסטייל של רשתות חברתיות - זו בדיוק התכונה שהכי קשה ללמד. מה שחסר לך זה לא כישרון, אלא המערכת העסקית שתהפוך את היצירתיות שלך למקצוע יציב ורווחי."
+  },
+  B: {
+    icon: "📊",
+    title: "האסטרטגית המתעוררת",
+    desc: "את חושבת בצורה מסודרת ואוהבת תהליכים - בדיוק התכונות שהופכות מנהלות סושיאל להכי אמינות בעיני לקוחות. מה שיעזור לך הכי הרבה זה לתרגם את החשיבה המאורגנת שלך לשפה של תוכן ורשתות.",
+  },
+  C: {
+    icon: "👑",
+    title: "הבוסית שמוכנה לצאת לדרך",
+    desc: "יש לך דחף, שאיפה ונחישות - הדלק שהכי קשה להשיג. את כבר יודעת שאת רוצה בזה, ומה שנשאר זה רק לקבל את הכלים והליווי הנכונים כדי להתחיל להרוויח מזה בביטחון."
+  }
+};
+
+const LEVEL_TYPE = { beginner:"C", basic:"B" };
+const TOTAL_STEPS = questions.length + 1;
+
+let currentQ = 0;
+let heroLevel = "beginner";
+let openAnswer = "";
+const answers = [];
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startQuiz(level){
+  heroLevel = level;
+  currentQ = 0;
+  answers.length = 0;
+  document.getElementById('progressWrap').style.display = 'block';
+  document.getElementById('stepCount').style.display = 'block';
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = questions[currentQ];
+  document.getElementById('qTitle').textContent = q.title;
+  document.getElementById('stepCount').textContent = `שאלה ${currentQ + 1} מתוך ${TOTAL_STEPS}`;
+  document.getElementById('progressBar').style.width = `${(currentQ / TOTAL_STEPS) * 100}%`;
+
+  const optionsEl = document.getElementById('qOptions');
+  optionsEl.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'choice-card';
+    div.innerHTML = `<span class="choice-emoji">${opt.emoji}</span><span class="choice-label">${opt.text}</span>`;
+    div.onclick = () => selectOption(i);
+    optionsEl.appendChild(div);
+  });
+}
+
+function selectOption(index){
+  answers[currentQ] = index;
+  document.getElementById('progressBar').style.width = `${((currentQ + 1) / TOTAL_STEPS) * 100}%`;
+
+  setTimeout(() => {
+    if (currentQ < questions.length - 1){
+      currentQ++;
+      renderQuestion();
+    } else {
+      showOpenQuestion();
+    }
+  }, 250);
+}
+
+function showOpenQuestion(){
+  document.getElementById('stepCount').textContent = `שאלה ${TOTAL_STEPS} מתוך ${TOTAL_STEPS}`;
+  document.getElementById('openAnswerInput').value = '';
+  showScreen('screen-open');
+}
+
+function submitOpenAnswer(){
+  openAnswer = document.getElementById('openAnswerInput').value.trim();
+  document.getElementById('progressBar').style.width = '100%';
+  finishQuiz();
+}
+
+function computeResultType(){
+  const tally = {A:0, B:0, C:0};
+  tally[LEVEL_TYPE[heroLevel]]++;
+  answers.forEach((optionIndex, qIndex) => {
+    const type = questions[qIndex].options[optionIndex].type;
+    tally[type]++;
+  });
+  return Object.keys(tally).reduce((best, key) => tally[key] > tally[best] ? key : best, "A");
+}
+
+function finishQuiz(){
+  document.getElementById('progressWrap').style.display = 'none';
+  document.getElementById('stepCount').style.display = 'none';
+  showScreen('screen-analyzing');
+  setTimeout(() => {
+    const result = RESULT_TYPES[computeResultType()];
+    document.getElementById('resultIcon').textContent = result.icon;
+    document.getElementById('resultTitle').textContent = result.title;
+    document.getElementById('resultDesc').textContent = result.desc;
+    showScreen('screen-form');
+  }, 2300);
+}
+
+document.getElementById('leadForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('fullName').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const consentContent = document.getElementById('consentContent').checked;
+  const consentTerms = document.getElementById('consentTerms').checked;
+
+  if (!name || !phone || !email || !consentContent || !consentTerms){
+    document.getElementById('errorMsg').style.display = 'block';
+    return;
+  }
+  document.getElementById('errorMsg').style.display = 'none';
+
+  const resultTitle = document.getElementById('resultTitle').textContent;
+  const leadData = { name, phone, email, resultType: resultTitle, openAnswer };
+  // TODO: לחבר כאן לשליחת leadData ל-CRM / Google Sheets / Webhook בפועל
+  document.getElementById('callName').value = name;
+  document.getElementById('callPhone').value = phone;
+  showScreen('screen-thanks');
+});
+
+document.getElementById('callForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('callName').value.trim();
+  const phone = document.getElementById('callPhone').value.trim();
+
+  if (!name || !phone){
+    document.getElementById('callErrorMsg').style.display = 'block';
+    return;
+  }
+  document.getElementById('callErrorMsg').style.display = 'none';
+
+  const callRequest = { name, phone };
+  // TODO: לחבר כאן לשליחת callRequest ל-CRM / Google Sheets / Webhook בפועל
+  document.getElementById('callForm').style.display = 'none';
+  document.getElementById('callConfirmed').style.display = 'block';
+});
+</script>
+
+</body>
+</html>
